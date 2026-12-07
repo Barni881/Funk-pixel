@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUNK & PIXEL // Clean Retro Arcade & Weird Facts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Clean Body), Space Mono (Stats) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        funk: {
+                            cream: '#FDFBF7',
+                            ink: '#121212',
+                            yellow: '#FFE600',
+                            pink: '#FF5E8E',
+                            mint: '#2EE59D',
+                            purple: '#9D7BFF',
+                            orange: '#FF7A2F',
+                            blue: '#38B6FF'
+                        }
+                    },
+                    boxShadow: {
+                        'hard': '4px 4px 0px #121212',
+                        'hard-lg': '6px 6px 0px #121212',
+                        'hard-sm': '2px 2px 0px #121212',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Clean Funky Neo-Brutalist Base */
+        body {
+            background-color: #FDFBF7;
+            color: #121212;
+            background-image: radial-gradient(#121212 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0;
+            overflow-x: hidden;
+        }
+
+        /* Crisp Tactile Button Physics */
+        .btn-funk {
+            border: 2.5px solid #121212;
+            box-shadow: 4px 4px 0px #121212;
+            transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.12s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .btn-funk:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #121212;
+        }
+        .btn-funk:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px #121212;
+        }
+
+        .card-funk {
+            border: 2.5px solid #121212;
+            box-shadow: 5px 5px 0px #121212;
+        }
+
+        /* Memory Card 3D Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Target & Tile Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            80% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.22s ease-out forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+            border-left: 2px solid #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFE600;
+            border: 2px solid #121212;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-funk-yellow selection:text-funk-ink">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- Clean Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-funk-cream/95 backdrop-blur-sm border-b-[2.5px] border-funk-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+                
+                <!-- Brand Logo -->
+                <button onclick="switchTab('hub')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-funk-yellow border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center group-hover:-rotate-6 transition-transform">
+                        <span class="font-display font-extrabold text-2xl text-funk-ink">✦</span>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-funk-ink leading-none">
+                            FUNK<span class="text-funk-pink">&</span>PIXEL
+                        </h1>
+                        <p class="text-[11px] font-mono font-bold text-neutral-600 uppercase tracking-wider mt-0.5">Clean Arcade & Oddities</p>
+                    </div>
+                </button>
+
+                <!-- Primary Navigation Pills -->
+                <nav class="flex items-center gap-2 overflow-x-auto max-w-full py-1" aria-label="Main Navigation">
+                    <button onclick="switchTab('hub')" id="nav-hub" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-[2px] border-funk-ink bg-funk-yellow text-funk-ink shadow-hard-sm transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <span>🏠</span> <span>Lobby</span>
+                    </button>
+                    <button onclick="switchTab('games')" id="nav-games" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-[2px] border-transparent hover:border-funk-ink bg-white text-funk-ink transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <span>🕹️</span> <span>Arcade (5)</span>
+                    </button>
+                    <button onclick="switchTab('facts')" id="nav-facts" class="nav-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-[2px] border-transparent hover:border-funk-ink bg-white text-funk-ink transition-all flex items-center gap-1.5 whitespace-nowrap">
+                        <span>🧠</span> <span>Weird Facts & Quiz</span>
+                    </button>
+                </nav>
+
+                <!-- Retro Audio Synth Switch -->
+                <button id="sound-toggle" onclick="toggleSound()" class="btn-funk px-3.5 py-2 rounded-full bg-funk-mint text-funk-ink text-xs font-mono font-bold flex items-center gap-1.5" title="Toggle Retro Synth Audio">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-label">SFX: ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: LOBBY / GAME HUB                                  -->
+        <!-- ========================================================= -->
+        <section id="view-hub" class="space-y-10">
+            
+            <!-- Hero & Live Random Fact Card -->
+            <div class="card-funk rounded-3xl bg-white p-6 sm:p-10 relative overflow-hidden">
+                <!-- Decorative Geometric Shapes -->
+                <div class="hidden sm:block absolute -right-8 -top-8 w-32 h-32 rounded-full bg-funk-yellow border-[2.5px] border-funk-ink"></div>
+                <div class="hidden sm:block absolute right-24 -bottom-10 w-24 h-24 rotate-12 bg-funk-pink border-[2.5px] border-funk-ink"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-funk-purple text-white border-[2px] border-funk-ink shadow-hard-sm text-xs font-mono font-bold">
+                            <span>✨ ZERO ADS • INSTANT PLAY • PURE GROOVE</span>
+                        </div>
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-funk-ink leading-[1.05] tracking-tight">
+                            Crisp Games. <br>
+                            <span class="inline-block bg-funk-yellow px-2 border-[2.5px] border-funk-ink shadow-hard-sm -rotate-1 mt-1">Bizarre Facts.</span>
+                        </h2>
+                        <p class="text-neutral-700 text-base sm:text-lg font-medium max-w-xl leading-relaxed">
+                            Take a break in a clutter-free playground. Smash your personal records across 5 tactile mini-games or uncover absurd truths from science, history, and space.
+                        </p>
+                        <div class="flex flex-wrap gap-3.5 pt-1">
+                            <button onclick="launchGame('snake')" class="btn-funk px-6 py-3.5 rounded-2xl bg-funk-mint text-funk-ink font-display font-extrabold text-sm sm:text-base tracking-wide flex items-center gap-2">
+                                <span>▶</span> PLAY GROOVE SNAKE
+                            </button>
+                            <button onclick="switchTab('facts')" class="btn-funk px-6 py-3.5 rounded-2xl bg-funk-pink text-white font-display font-extrabold text-sm sm:text-base tracking-wide flex items-center gap-2">
+                                <span>⚡</span> RANDOM TRIVIA
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Random Fact Box -->
+                    <div class="lg:col-span-5">
+                        <div class="card-funk rounded-2xl bg-funk-cream p-6 flex flex-col justify-between min-h-[240px]">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span id="hub-fact-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-funk-blue text-funk-ink border-[2px] border-funk-ink">
+                                        🌌 Space
+                                    </span>
+                                    <span class="text-xs font-mono font-bold text-neutral-500 uppercase">Did You Know?</span>
+                                </div>
+                                <p id="hub-fact-text" class="text-funk-ink text-base sm:text-lg font-bold leading-snug">
+                                    Loading bizarre knowledge...
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-5 mt-5 border-t-[2px] border-dashed border-neutral-300">
+                                <button onclick="copyCurrentHubFact()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-neutral-100 border-[2px] border-funk-ink text-funk-ink text-xs font-mono font-bold transition-colors">
+                                    📋 Copy
+                                </button>
+                                <button onclick="cycleHubFact()" class="btn-funk px-4 py-2 rounded-xl bg-funk-yellow text-funk-ink font-display font-extrabold text-xs tracking-wide">
+                                    🔄 Shuffle Fact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Mini-Games + Trivia Grid -->
+            <div>
+                <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink">
+                            Pick Your Cabinet
+                        </h3>
+                        <p class="text-sm font-medium text-neutral-600">High scores save automatically in your browser.</p>
+                    </div>
+                    <button onclick="resetAllScores()" class="text-xs font-mono font-bold text-neutral-600 hover:text-funk-pink underline">
+                        Reset High Scores
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Game 1: Groove Snake -->
+                    <div class="card-funk rounded-3xl bg-white p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-funk-mint border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center text-3xl">
+                                    🐍
+                                </div>
+                                <div class="px-3 py-1 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-right">
+                                    <span class="text-[10px] font-mono font-bold uppercase text-neutral-500 block">BEST SCORE</span>
+                                    <span id="hub-score-snake" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                                </div>
+                            </div>
+                            <h4 class="font-display font-extrabold text-xl text-funk-ink">Groove Snake</h4>
+                            <p class="text-neutral-600 text-sm font-medium mt-1.5 leading-relaxed">
+                                Collect funky fruit beats, grow your tail, and dodge the walls. Works with arrow keys, WASD, or touch swipes!
+                            </p>
+                        </div>
+                        <button onclick="launchGame('snake')" class="btn-funk w-full mt-6 py-3 rounded-2xl bg-funk-mint text-funk-ink font-display font-extrabold text-sm tracking-wide">
+                            PLAY SNAKE →
+                        </button>
+                    </div>
+
+                    <!-- Game 2: Flip Memory -->
+                    <div class="card-funk rounded-3xl bg-white p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-funk-pink border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center text-3xl">
+                                    🃏
+                                </div>
+                                <div class="px-3 py-1 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-right">
+                                    <span class="text-[10px] font-mono font-bold uppercase text-neutral-500 block">FEWEST MOVES</span>
+                                    <span id="hub-score-memory" class="font-display font-extrabold text-lg text-funk-ink">--</span>
+                                </div>
+                            </div>
+                            <h4 class="font-display font-extrabold text-xl text-funk-ink">Flip & Match</h4>
+                            <p class="text-neutral-600 text-sm font-medium mt-1.5 leading-relaxed">
+                                Flip tactile tiles and pair matching retro icons in record moves. Choose between Relaxed (4x3) or Pro (4x4).
+                            </p>
+                        </div>
+                        <button onclick="launchGame('memory')" class="btn-funk w-full mt-6 py-3 rounded-2xl bg-funk-pink text-white font-display font-extrabold text-sm tracking-wide">
+                            PLAY MEMORY →
+                        </button>
+                    </div>
+
+                    <!-- Game 3: Reflex Pop -->
+                    <div class="card-funk rounded-3xl bg-white p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-funk-blue border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center text-3xl">
+                                    🎯
+                                </div>
+                                <div class="px-3 py-1 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-right">
+                                    <span class="text-[10px] font-mono font-bold uppercase text-neutral-500 block">HIGH SCORE</span>
+                                    <span id="hub-score-aim" class="font-display font-extrabold text-lg text-funk-ink">0 pts</span>
+                                </div>
+                            </div>
+                            <h4 class="font-display font-extrabold text-xl text-funk-ink">Reflex Target Pop</h4>
+                            <p class="text-neutral-600 text-sm font-medium mt-1.5 leading-relaxed">
+                                30 seconds on the clock! Tap popping targets as fast as possible to track your average reaction speed in milliseconds.
+                            </p>
+                        </div>
+                        <button onclick="launchGame('aim')" class="btn-funk w-full mt-6 py-3 rounded-2xl bg-funk-blue text-funk-ink font-display font-extrabold text-sm tracking-wide">
+                            PLAY REFLEX →
+                        </button>
+                    </div>
+
+                    <!-- Game 4: Super 2048 -->
+                    <div class="card-funk rounded-3xl bg-white p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-funk-yellow border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center text-3xl">
+                                    🔢
+                                </div>
+                                <div class="px-3 py-1 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-right">
+                                    <span class="text-[10px] font-mono font-bold uppercase text-neutral-500 block">BEST SCORE</span>
+                                    <span id="hub-score-2048" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                                </div>
+                            </div>
+                            <h4 class="font-display font-extrabold text-xl text-funk-ink">Pop 2048</h4>
+                            <p class="text-neutral-600 text-sm font-medium mt-1.5 leading-relaxed">
+                                Slide colorful number blocks together to reach 2048! Features smooth swipe controls and a 1-step Undo button.
+                            </p>
+                        </div>
+                        <button onclick="launchGame('2048')" class="btn-funk w-full mt-6 py-3 rounded-2xl bg-funk-yellow text-funk-ink font-display font-extrabold text-sm tracking-wide">
+                            PLAY 2048 →
+                        </button>
+                    </div>
+
+                    <!-- Game 5: Bot Duel Arena -->
+                    <div class="card-funk rounded-3xl bg-white p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-funk-purple border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center text-3xl">
+                                    🤖
+                                </div>
+                                <div class="px-3 py-1 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-right">
+                                    <span class="text-[10px] font-mono font-bold uppercase text-neutral-500 block">BOT WINS</span>
+                                    <span id="hub-score-duel" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                                </div>
+                            </div>
+                            <h4 class="font-display font-extrabold text-xl text-funk-ink">Bot Duel: TTT & RPS</h4>
+                            <p class="text-neutral-600 text-sm font-medium mt-1.5 leading-relaxed">
+                                Outsmart our groovy AI in Tic-Tac-Toe (Chill or Unbeatable mode) or rapid-fire Rock Paper Scissors!
+                            </p>
+                        </div>
+                        <button onclick="launchGame('duel')" class="btn-funk w-full mt-6 py-3 rounded-2xl bg-funk-purple text-white font-display font-extrabold text-sm tracking-wide">
+                            PLAY BOT DUEL →
+                        </button>
+                    </div>
+
+                    <!-- Card 6: Trivia & Weird Facts -->
+                    <div class="card-funk rounded-3xl bg-funk-orange p-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-white border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center text-3xl">
+                                    ⚡
+                                </div>
+                                <div class="px-3 py-1 rounded-xl bg-white border-[2px] border-funk-ink text-right">
+                                    <span class="text-[10px] font-mono font-bold uppercase text-neutral-500 block">QUIZ STREAK</span>
+                                    <span id="hub-score-quiz" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                                </div>
+                            </div>
+                            <h4 class="font-display font-extrabold text-xl text-funk-ink">Weird Facts & Quiz</h4>
+                            <p class="text-funk-ink/90 text-sm font-semibold mt-1.5 leading-relaxed">
+                                Explore 24+ wild facts across Animals, Space, History & Tech, plus an interactive True/False streak game!
+                            </p>
+                        </div>
+                        <button onclick="switchTab('facts')" class="btn-funk w-full mt-6 py-3 rounded-2xl bg-white text-funk-ink font-display font-extrabold text-sm tracking-wide">
+                            OPEN TRIVIA →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: ARCADE MINI-GAMES ARENA                           -->
+        <!-- ========================================================= -->
+        <section id="view-games" class="hidden space-y-6">
+            
+            <!-- Game Switcher Pill Bar -->
+            <div class="card-funk rounded-2xl bg-white p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="selectMiniGame('snake')" id="tab-game-snake" class="game-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-extrabold border-[2px] border-funk-ink bg-funk-mint text-funk-ink shadow-hard-sm transition-all">
+                        🐍 Snake
+                    </button>
+                    <button onclick="selectMiniGame('memory')" id="tab-game-memory" class="game-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-extrabold border-[2px] border-transparent hover:border-funk-ink bg-funk-cream text-funk-ink transition-all">
+                        🃏 Memory
+                    </button>
+                    <button onclick="selectMiniGame('aim')" id="tab-game-aim" class="game-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-extrabold border-[2px] border-transparent hover:border-funk-ink bg-funk-cream text-funk-ink transition-all">
+                        🎯 Reflex
+                    </button>
+                    <button onclick="selectMiniGame('2048')" id="tab-game-2048" class="game-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-extrabold border-[2px] border-transparent hover:border-funk-ink bg-funk-cream text-funk-ink transition-all">
+                        🔢 2048
+                    </button>
+                    <button onclick="selectMiniGame('duel')" id="tab-game-duel" class="game-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-extrabold border-[2px] border-transparent hover:border-funk-ink bg-funk-cream text-funk-ink transition-all">
+                        🤖 Bot Duel
+                    </button>
+                </div>
+                <button onclick="switchTab('hub')" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold text-neutral-600 hover:text-funk-ink">
+                    ← Back to Lobby
+                </button>
+            </div>
+
+            <!-- 1. GROOVE SNAKE CONTAINER -->
+            <div id="game-panel-snake" class="game-panel card-funk rounded-3xl bg-white p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-[2px] border-funk-ink">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink flex items-center gap-2">
+                            <span>🐍</span> Groove Snake
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-neutral-600">Use Arrow Keys, WASD, or D-Pad/Swipe on mobile.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-2xl bg-funk-cream border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-neutral-500 block">SCORE</span>
+                            <span id="snake-score" class="font-display font-extrabold text-xl text-funk-ink">0</span>
+                        </div>
+                        <div class="px-4 py-2 rounded-2xl bg-funk-yellow border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-funk-ink block">BEST</span>
+                            <span id="snake-best" class="font-display font-extrabold text-xl text-funk-ink">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <div class="relative w-full max-w-[440px] aspect-square rounded-2xl border-[3px] border-funk-ink shadow-hard overflow-hidden bg-funk-cream">
+                        <canvas id="snake-canvas" class="w-full h-full block"></canvas>
+                        <!-- Start / Game Over Overlay -->
+                        <div id="snake-overlay" class="absolute inset-0 bg-funk-cream/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center">
+                            <div class="text-5xl mb-3">🍎</div>
+                            <h4 id="snake-status-title" class="font-display font-extrabold text-2xl text-funk-ink">Ready to Slither?</h4>
+                            <p id="snake-status-sub" class="text-sm font-medium text-neutral-600 mt-1 mb-5">Eat apples to grow and speed up!</p>
+                            <button onclick="startSnakeGame()" class="btn-funk px-6 py-3 rounded-2xl bg-funk-mint text-funk-ink font-display font-extrabold text-sm">
+                                ▶ START GAME
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile / On-Screen D-Pad Controls -->
+                    <div class="grid grid-cols-3 gap-2 mt-6 w-48 sm:hidden">
+                        <div></div>
+                        <button onclick="setSnakeDir(0, -1)" class="btn-funk h-12 rounded-xl bg-funk-yellow flex items-center justify-center font-bold text-lg">▲</button>
+                        <div></div>
+                        <button onclick="setSnakeDir(-1, 0)" class="btn-funk h-12 rounded-xl bg-funk-yellow flex items-center justify-center font-bold text-lg">◀</button>
+                        <button onclick="setSnakeDir(0, 1)" class="btn-funk h-12 rounded-xl bg-funk-yellow flex items-center justify-center font-bold text-lg">▼</button>
+                        <button onclick="setSnakeDir(1, 0)" class="btn-funk h-12 rounded-xl bg-funk-yellow flex items-center justify-center font-bold text-lg">▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. FLIP & MATCH MEMORY CONTAINER -->
+            <div id="game-panel-memory" class="game-panel hidden card-funk rounded-3xl bg-white p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-[2px] border-funk-ink">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink flex items-center gap-2">
+                            <span>🃏</span> Flip & Match
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-neutral-600">Match all pairs in as few moves as possible.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <select id="memory-difficulty" onchange="initMemoryGame()" class="px-3 py-2 rounded-xl bg-funk-cream border-[2px] border-funk-ink font-mono text-xs font-bold">
+                            <option value="12">4x3 (Chill)</option>
+                            <option value="16" selected>4x4 (Classic)</option>
+                        </select>
+                        <div class="px-3.5 py-1.5 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-neutral-500 block">MOVES</span>
+                            <span id="memory-moves" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                        </div>
+                        <button onclick="initMemoryGame()" class="btn-funk px-4 py-2.5 rounded-xl bg-funk-pink text-white font-display font-extrabold text-xs">
+                            🔄 Restart
+                        </button>
+                    </div>
+                </div>
+
+                <div id="memory-grid" class="grid grid-cols-4 gap-3 sm:gap-4 max-w-lg mx-auto">
+                    <!-- Cards injected via JS -->
+                </div>
+            </div>
+
+            <!-- 3. REFLEX TARGET POP CONTAINER -->
+            <div id="game-panel-aim" class="game-panel hidden card-funk rounded-3xl bg-white p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-[2px] border-funk-ink">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink flex items-center gap-2">
+                            <span>🎯</span> Reflex Target Pop
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-neutral-600">Tap targets before they shrink. 30-second sprint!</p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-neutral-500 block">TIME</span>
+                            <span id="aim-time" class="font-display font-extrabold text-lg text-funk-ink">30s</span>
+                        </div>
+                        <div class="px-3.5 py-1.5 rounded-xl bg-funk-blue border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-funk-ink block">SCORE</span>
+                            <span id="aim-score" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                        </div>
+                        <div class="px-3.5 py-1.5 rounded-xl bg-funk-yellow border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-funk-ink block">AVG SPEED</span>
+                            <span id="aim-avg" class="font-display font-extrabold text-lg text-funk-ink">-- ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="aim-arena" class="relative w-full h-[360px] sm:h-[420px] rounded-2xl bg-funk-cream border-[3px] border-funk-ink shadow-hard overflow-hidden select-none cursor-crosshair">
+                    <div id="aim-overlay" class="absolute inset-0 bg-funk-cream/95 flex flex-col items-center justify-center p-6 text-center z-10">
+                        <div class="text-5xl mb-3">⚡</div>
+                        <h4 id="aim-status-title" class="font-display font-extrabold text-2xl text-funk-ink">Test Your Reflexes</h4>
+                        <p id="aim-status-sub" class="text-sm font-medium text-neutral-600 mt-1 mb-5">Pop as many funky targets as you can in 30 seconds.</p>
+                        <button onclick="startAimGame()" class="btn-funk px-6 py-3 rounded-2xl bg-funk-blue text-funk-ink font-display font-extrabold text-sm">
+                            ▶ START 30S SPRINT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. POP 2048 CONTAINER -->
+            <div id="game-panel-2048" class="game-panel hidden card-funk rounded-3xl bg-white p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-[2px] border-funk-ink">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink flex items-center gap-2">
+                            <span>🔢</span> Pop 2048
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-neutral-600">Swipe or use Arrow Keys to merge matching tiles.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-funk-cream border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-neutral-500 block">SCORE</span>
+                            <span id="score-2048" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                        </div>
+                        <div class="px-3.5 py-1.5 rounded-xl bg-funk-yellow border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-funk-ink block">BEST</span>
+                            <span id="best-2048" class="font-display font-extrabold text-lg text-funk-ink">0</span>
+                        </div>
+                        <button onclick="undo2048()" class="btn-funk px-3.5 py-2.5 rounded-xl bg-white text-funk-ink font-display font-extrabold text-xs">
+                            ↩ Undo
+                        </button>
+                        <button onclick="init2048()" class="btn-funk px-3.5 py-2.5 rounded-xl bg-funk-yellow text-funk-ink font-display font-extrabold text-xs">
+                            🔄 New
+                        </button>
+                    </div>
+                </div>
+
+                <div class="max-w-[380px] mx-auto">
+                    <div id="grid-2048" class="grid grid-cols-4 gap-2.5 sm:gap-3 p-3.5 rounded-2xl bg-funk-ink border-[3px] border-funk-ink shadow-hard aspect-square touch-none">
+                        <!-- 16 tiles rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. BOT DUEL ARENA (TIC-TAC-TOE & RPS) -->
+            <div id="game-panel-duel" class="game-panel hidden card-funk rounded-3xl bg-white p-5 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b-[2px] border-funk-ink">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink flex items-center gap-2">
+                            <span>🤖</span> Bot Duel Arena
+                        </h3>
+                        <p class="text-xs sm:text-sm font-medium text-neutral-600">Two classic quick-duel modes against GroovyBot.</p>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-funk-purple text-white border-[2px] border-funk-ink text-center">
+                        <span class="text-[10px] font-mono font-bold uppercase block">TOTAL BOT WINS</span>
+                        <span id="duel-wins-display" class="font-display font-extrabold text-xl">0</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Left: Tactical Tic-Tac-Toe -->
+                    <div class="card-funk rounded-2xl bg-funk-cream p-5 flex flex-col items-center">
+                        <div class="w-full flex items-center justify-between mb-4">
+                            <h4 class="font-display font-extrabold text-lg text-funk-ink">⭕ Tic-Tac-Toe</h4>
+                            <select id="ttt-mode" onchange="resetTTT()" class="px-2.5 py-1 rounded-lg bg-white border-[2px] border-funk-ink text-xs font-mono font-bold">
+                                <option value="chill">Chill Bot</option>
+                                <option value="pro">Unbeatable Bot</option>
+                            </select>
+                        </div>
+                        <p id="ttt-status" class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-white border-[2px] border-funk-ink mb-4">
+                            Your Turn (X)
+                        </p>
+                        <div id="ttt-board" class="grid grid-cols-3 gap-2.5 w-64 h-64">
+                            <!-- 9 cells generated by JS -->
+                        </div>
+                        <button onclick="resetTTT()" class="btn-funk mt-5 px-5 py-2 rounded-xl bg-funk-yellow text-funk-ink font-display font-extrabold text-xs">
+                            🔄 Reset Board
+                        </button>
+                    </div>
+
+                    <!-- Right: Rock Paper Scissors Showdown -->
+                    <div class="card-funk rounded-2xl bg-funk-cream p-5 flex flex-col justify-between items-center text-center">
+                        <div class="w-full flex items-center justify-between mb-2">
+                            <h4 class="font-display font-extrabold text-lg text-funk-ink">✌️ Rock Paper Scissors</h4>
+                            <span id="rps-streak" class="px-2.5 py-1 rounded-lg bg-funk-mint border-[2px] border-funk-ink text-xs font-mono font-bold">Streak: 0</span>
+                        </div>
+
+                        <div class="my-4 w-full flex items-center justify-around py-4 px-2 rounded-2xl bg-white border-[2px] border-funk-ink">
+                            <div>
+                                <span class="text-[10px] font-mono font-bold text-neutral-500 block mb-1">YOU</span>
+                                <div id="rps-player-hand" class="text-5xl">🤜</div>
+                            </div>
+                            <div class="font-display font-extrabold text-xl text-funk-pink">VS</div>
+                            <div>
+                                <span class="text-[10px] font-mono font-bold text-neutral-500 block mb-1">BOT</span>
+                                <div id="rps-bot-hand" class="text-5xl">🤛</div>
+                            </div>
+                        </div>
+
+                        <p id="rps-result" class="font-display font-extrabold text-base text-funk-ink mb-4">
+                            Choose your move below!
+                        </p>
+
+                        <div class="flex gap-3 w-full justify-center">
+                            <button onclick="playRPS('rock')" class="btn-funk flex-1 py-3 rounded-2xl bg-white hover:bg-funk-yellow text-2xl" title="Rock">🪨</button>
+                            <button onclick="playRPS('paper')" class="btn-funk flex-1 py-3 rounded-2xl bg-white hover:bg-funk-yellow text-2xl" title="Paper">📄</button>
+                            <button onclick="playRPS('scissors')" class="btn-funk flex-1 py-3 rounded-2xl bg-white hover:bg-funk-yellow text-2xl" title="Scissors">✂️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: WEIRD FACTS & TRUE/FALSE TRIVIA QUIZ              -->
+        <!-- ========================================================= -->
+        <section id="view-facts" class="hidden space-y-8">
+            
+            <!-- Interactive True / False Mini-Quiz -->
+            <div class="card-funk rounded-3xl bg-funk-yellow p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-funk-ink text-white text-xs font-mono font-bold uppercase">Rapid Trivia</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink mt-2">
+                            Fact or Fiction?
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-2xl bg-white border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-neutral-500 block">STREAK</span>
+                            <span id="quiz-current-streak" class="font-display font-extrabold text-xl text-funk-ink">0</span>
+                        </div>
+                        <div class="px-4 py-2 rounded-2xl bg-funk-mint border-[2px] border-funk-ink text-center">
+                            <span class="text-[10px] font-mono font-bold text-funk-ink block">BEST</span>
+                            <span id="quiz-best-streak" class="font-display font-extrabold text-xl text-funk-ink">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-funk rounded-2xl bg-white p-6">
+                    <p id="quiz-question" class="font-display font-extrabold text-lg sm:text-2xl text-funk-ink leading-snug mb-6">
+                        Loading trivia statement...
+                    </p>
+
+                    <div id="quiz-buttons" class="flex flex-wrap gap-3">
+                        <button onclick="answerQuiz(true)" class="btn-funk flex-1 min-w-[140px] py-3.5 rounded-2xl bg-funk-mint text-funk-ink font-display font-extrabold text-base">
+                            ✅ TRUE (FACT)
+                        </button>
+                        <button onclick="answerQuiz(false)" class="btn-funk flex-1 min-w-[140px] py-3.5 rounded-2xl bg-funk-pink text-white font-display font-extrabold text-base">
+                            ❌ FALSE (FICTION)
+                        </button>
+                    </div>
+
+                    <!-- Explanation Feedback Box -->
+                    <div id="quiz-feedback" class="hidden mt-4 p-4 rounded-2xl bg-funk-cream border-[2px] border-funk-ink">
+                        <p id="quiz-feedback-title" class="font-display font-extrabold text-base mb-1"></p>
+                        <p id="quiz-feedback-exp" class="text-sm font-medium text-neutral-700 mb-3"></p>
+                        <button onclick="nextQuizQuestion()" class="btn-funk px-5 py-2 rounded-xl bg-funk-yellow text-funk-ink font-display font-extrabold text-xs">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorized Weird Facts Vault -->
+            <div class="space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-funk-ink">
+                            Random Info Vault
+                        </h3>
+                        <p class="text-sm font-medium text-neutral-600">Filter by topic or copy any gem to share with friends.</p>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap gap-2" id="fact-filters">
+                        <button onclick="filterFacts('All')" class="fact-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border-[2px] border-funk-ink bg-funk-ink text-white">All</button>
+                        <button onclick="filterFacts('Space')" class="fact-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border-[2px] border-funk-ink bg-white text-funk-ink">🌌 Space</button>
+                        <button onclick="filterFacts('Animals')" class="fact-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border-[2px] border-funk-ink bg-white text-funk-ink">🐙 Animals</button>
+                        <button onclick="filterFacts('History')" class="fact-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border-[2px] border-funk-ink bg-white text-funk-ink">🏛️ History</button>
+                        <button onclick="filterFacts('Gaming')" class="fact-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border-[2px] border-funk-ink bg-white text-funk-ink">👾 Gaming</button>
+                    </div>
+                </div>
+
+                <div id="facts-vault-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Fact cards populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Clean Retro Footer -->
+    <footer class="border-t-[2.5px] border-funk-ink bg-white mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono font-bold text-neutral-600">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-funk-yellow border border-funk-ink text-funk-ink">FUNK & PIXEL</span>
+                <span>Built for quick breaks & curious minds.</span>
+            </div>
+            <div>
+                <span>Web Audio Synth • LocalStorage Scores • Zero Tracking</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT ENGINE (AUDIO, GAMES, TRIVIA, PERSISTENCE)     -->
+    <!-- ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. WEB AUDIO API RETRO SYNTHESIZER (NO EXTERNAL AUDIO FILES)
+        // ---------------------------------------------------------
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.1, vol = 0.12) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) { /* Ignore audio block errors */ }
+        }
+
+        const SFX = {
+            click: () => playTone(520, 'triangle', 0.06, 0.1),
+            pop: () => playTone(680, 'sine', 0.09, 0.14),
+            score: () => {
+                playTone(587.33, 'triangle', 0.08, 0.12);
+                setTimeout(() => playTone(880, 'triangle', 0.14, 0.12), 70);
+            },
+            win: () => {
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                    setTimeout(() => playTone(f, 'triangle', 0.15, 0.12), i * 85);
+                });
+            },
+            lose: () => {
+                playTone(240, 'sawtooth', 0.18, 0.1);
+                setTimeout(() => playTone(160, 'sawtooth', 0.25, 0.1), 140);
+            }
+        };
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            const btn = document.getElementById('sound-toggle');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'SFX: ON';
+                btn.classList.remove('bg-neutral-200');
+                btn.classList.add('bg-funk-mint');
+                SFX.pop();
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'SFX: OFF';
+                btn.classList.remove('bg-funk-mint');
+                btn.classList.add('bg-neutral-200');
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 2. TOAST NOTIFICATIONS & CLIPBOARD HELPER
+        // ---------------------------------------------------------
+        function showToast(message, bgClass = 'bg-funk-yellow') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-[2.5px] border-funk-ink shadow-hard ${bgClass} text-funk-ink font-display font-extrabold text-xs sm:text-sm animate-pop flex items-center gap-2`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.2s ease';
+                setTimeout(() => toast.remove(), 220);
+            }, 2600);
+        }
+
+        function copyTextToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                SFX.pop();
+                showToast('📋 Copied fact to clipboard!', 'bg-funk-mint');
+            } catch (err) {
+                showToast('Could not copy text.', 'bg-funk-pink');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ---------------------------------------------------------
+        // 3. LOCAL STORAGE HIGH SCORES MANAGER
+        // ---------------------------------------------------------
+        const STORAGE_KEY = 'funk_pixel_arcade_stats_v1';
+        let stats = {
+            snake: 0,
+            memory: null,
+            aim: 0,
+            game2048: 0,
+            duelWins: 0,
+            quizStreak: 0
+        };
+
+        function loadStats() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) stats = { ...stats, ...JSON.parse(saved) };
+            } catch (e) {}
+            updateStatsUI();
+        }
+
+        function saveStats() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+            } catch (e) {}
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('hub-score-snake').textContent = stats.snake;
+            document.getElementById('snake-best').textContent = stats.snake;
+            document.getElementById('hub-score-memory').textContent = stats.memory ? `${stats.memory} moves` : '--';
+            document.getElementById('hub-score-aim').textContent = `${stats.aim} pts`;
+            document.getElementById('hub-score-2048').textContent = stats.game2048;
+            document.getElementById('best-2048').textContent = stats.game2048;
+            document.getElementById('hub-score-duel').textContent = stats.duelWins;
+            document.getElementById('duel-wins-display').textContent = stats.duelWins;
+            document.getElementById('hub-score-quiz').textContent = stats.quizStreak;
+            document.getElementById('quiz-best-streak').textContent = stats.quizStreak;
+        }
+
+        function resetAllScores() {
+            stats = { snake: 0, memory: null, aim: 0, game2048: 0, duelWins: 0, quizStreak: 0 };
+            saveStats();
+            SFX.lose();
+            showToast('🧹 All saved scores cleared!', 'bg-funk-pink');
+        }
+
+        // ---------------------------------------------------------
+        // 4. NAVIGATION & TAB SWITCHING
+        // ---------------------------------------------------------
+        function switchTab(tabName) {
+            SFX.click();
+            ['hub', 'games', 'facts'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-${t}`);
+                btn.classList.remove('bg-funk-yellow', 'border-funk-ink', 'shadow-hard-sm');
+                btn.classList.add('bg-white', 'border-transparent');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.remove('bg-white', 'border-transparent');
+            activeBtn.classList.add('bg-funk-yellow', 'border-funk-ink', 'shadow-hard-sm');
+
+            if (tabName === 'games') {
+                resizeSnakeCanvas();
+            }
+        }
+
+        function launchGame(gameKey) {
+            switchTab('games');
+            selectMiniGame(gameKey);
+        }
+
+        function selectMiniGame(gameKey) {
+            SFX.click();
+            const colors = {
+                snake: 'bg-funk-mint',
+                memory: 'bg-funk-pink',
+                aim: 'bg-funk-blue',
+                '2048': 'bg-funk-yellow',
+                duel: 'bg-funk-purple'
+            };
+
+            ['snake', 'memory', 'aim', '2048', 'duel'].forEach(g => {
+                document.getElementById(`game-panel-${g}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-game-${g}`);
+                btn.className = 'game-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-extrabold border-[2px] border-transparent hover:border-funk-ink bg-funk-cream text-funk-ink transition-all';
+            });
+
+            document.getElementById(`game-panel-${gameKey}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-game-${gameKey}`);
+            const textColor = (gameKey === 'memory' || gameKey === 'duel') ? 'text-white' : 'text-funk-ink';
+            activeBtn.className = `game-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-extrabold border-[2px] border-funk-ink ${colors[gameKey]} ${textColor} shadow-hard-sm transition-all`;
+
+            if (gameKey === 'snake') resizeSnakeCanvas();
+            if (gameKey === 'memory' && document.getElementById('memory-grid').children.length === 0) initMemoryGame();
+            if (gameKey === '2048' && grid2048.length === 0) init2048();
+        }
+
+        // ---------------------------------------------------------
+        // 5. RANDOM FACTS & TRUE/FALSE QUIZ DATABASE
+        // ---------------------------------------------------------
+        const WEIRD_FACTS = [
+            { cat: 'Space', icon: '🌌', color: 'bg-funk-blue', text: 'A day on Venus is longer than a year on Venus. It takes 243 Earth days to rotate once, but only 225 Earth days to orbit the Sun.' },
+            { cat: 'Animals', icon: '🐙', color: 'bg-funk-pink', text: 'Octopuses have three hearts, nine brains, and blue copper-based blood.' },
+            { cat: 'History', icon: '🏛️', color: 'bg-funk-yellow', text: 'Oxford University is older than the Aztec Empire. Teaching began at Oxford around 1096, over 200 years before Tenochtitlan was founded.' },
+            { cat: 'Gaming', icon: '👾', color: 'bg-funk-mint', text: 'The iconic Pac-Man shape was inspired by a pizza with a single slice missing.' },
+            { cat: 'Space', icon: '🌌', color: 'bg-funk-blue', text: 'Neutron stars are so dense that a single teaspoon of neutron star material would weigh about 6 billion tons on Earth.' },
+            { cat: 'Animals', icon: '🦦', color: 'bg-funk-pink', text: 'Sea otters hold hands while sleeping so they do not drift apart in ocean currents.' },
+            { cat: 'Gaming', icon: '👾', color: 'bg-funk-mint', text: 'In Donkey Kong (1981), Mario was originally named "Jumpman" and was a carpenter, not a plumber.' },
+            { cat: 'History', icon: '🏛️', color: 'bg-funk-yellow', text: 'Cleopatra lived closer in time to the first Moon landing (1969) than to the construction of the Great Pyramid of Giza.' },
+            { cat: 'Animals', icon: '🐄', color: 'bg-funk-pink', text: 'Cows have best friends and become visibly stressed when separated from them.' },
+            { cat: 'Space', icon: '🌌', color: 'bg-funk-blue', text: 'Saturn is the only planet in our solar system less dense than water—it would float in a giant bathtub!' },
+            { cat: 'Gaming', icon: '👾', color: 'bg-funk-mint', text: 'Nintendo was founded in 1889 as a handmade playing card company in Kyoto, Japan.' },
+            { cat: 'History', icon: '🏛️', color: 'bg-funk-yellow', text: 'Ancient Romans used crushed mouse brains as toothpaste.' }
+        ];
+
+        const QUIZ_BANK = [
+            { q: 'Bananas are botanically classified as berries, while strawberries are not.', ans: true, exp: 'True! Botanically, bananas develop from a single ovary with seeds inside, making them true berries.' },
+            { q: 'Goldfish only have a memory span of three seconds.', ans: false, exp: 'Fiction! Studies prove goldfish can remember visual cues and feeding routines for up to 5 months.' },
+            { q: 'Sharks existed on Earth before trees evolved.', ans: true, exp: 'True! Sharks appeared around 400 million years ago, roughly 50 million years before the earliest trees.' },
+            { q: 'The Great Wall of China is easily visible from the Moon with the naked eye.', ans: false, exp: 'Fiction! Astronauts have confirmed it is invisible from the Moon without telescopic lenses.' },
+            { q: 'Wombats are the only known animals that produce cube-shaped poop.', ans: true, exp: 'True! Their unique intestinal elasticity shapes droppings into cubes so they do not roll away when marking territory.' },
+            { q: 'Lightning never strikes the same place twice.', ans: false, exp: 'Fiction! Tall structures like the Empire State Building get struck around 20–25 times every single year.' },
+            { q: 'Honey never spoils—edible pots of honey have been found in 3,000-year-old Egyptian tombs.', ans: true, exp: 'True! Honey’s low moisture and acidic pH create an environment where bacteria cannot survive.' },
+            { q: 'Humans use only 10% of their brains.', ans: false, exp: 'Fiction! Brain scans show almost every part of the brain is active throughout a normal day.' }
+        ];
+
+        let currentHubFactIdx = 0;
+        let currentQuizIdx = 0;
+        let quizStreak = 0;
+
+        function renderHubFact() {
+            const fact = WEIRD_FACTS[currentHubFactIdx];
+            const badge = document.getElementById('hub-fact-badge');
+            badge.textContent = `${fact.icon} ${fact.cat}`;
+            badge.className = `px-3 py-1 rounded-full text-xs font-mono font-bold ${fact.color} text-funk-ink border-[2px] border-funk-ink`;
+            document.getElementById('hub-fact-text').textContent = fact.text;
+        }
+
+        function cycleHubFact() {
+            SFX.pop();
+            currentHubFactIdx = (currentHubFactIdx + 1) % WEIRD_FACTS.length;
+            renderHubFact();
+        }
+
+        function copyCurrentHubFact() {
+            copyTextToClipboard(WEIRD_FACTS[currentHubFactIdx].text);
+        }
+
+        function filterFacts(category) {
+            SFX.click();
+            document.querySelectorAll('.fact-filter-btn').forEach(btn => {
+                if (btn.textContent.includes(category)) {
+                    btn.className = 'fact-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border-[2px] border-funk-ink bg-funk-ink text-white';
+                } else {
+                    btn.className = 'fact-filter-btn px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border-[2px] border-funk-ink bg-white text-funk-ink';
+                }
+            });
+
+            const grid = document.getElementById('facts-vault-grid');
+            grid.innerHTML = '';
+            const filtered = category === 'All' ? WEIRD_FACTS : WEIRD_FACTS.filter(f => f.cat === category);
+
+            filtered.forEach(fact => {
+                const card = document.createElement('div');
+                card.className = 'card-funk rounded-2xl bg-white p-5 flex flex-col justify-between animate-pop';
+                card.innerHTML = `
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold ${fact.color} text-funk-ink border-[2px] border-funk-ink mb-3">
+                            ${fact.icon} ${fact.cat}
+                        </span>
+                        <p class="text-funk-ink font-bold text-sm sm:text-base leading-relaxed">${fact.text}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-dashed border-neutral-300 flex justify-end">
+                        <button onclick="copyTextToClipboard('${fact.text.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg bg-funk-cream hover:bg-funk-yellow border-[2px] border-funk-ink text-xs font-mono font-bold transition-colors">
+                            📋 Copy
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function loadQuizQuestion() {
+            const item = QUIZ_BANK[currentQuizIdx];
+            document.getElementById('quiz-question').textContent = `"${item.q}"`;
+            document.getElementById('quiz-buttons').classList.remove('hidden');
+            document.getElementById('quiz-feedback').classList.add('hidden');
+        }
+
+        function answerQuiz(userChoice) {
+            const item = QUIZ_BANK[currentQuizIdx];
+            const isCorrect = userChoice === item.ans;
+            document.getElementById('quiz-buttons').classList.add('hidden');
+            const fb = document.getElementById('quiz-feedback');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                SFX.score();
+                quizStreak++;
+                if (quizStreak > stats.quizStreak) {
+                    stats.quizStreak = quizStreak;
+                    saveStats();
+                }
+                fbTitle.textContent = '🎉 Spot On!';
+                fbTitle.className = 'font-display font-extrabold text-base text-emerald-700 mb-1';
+            } else {
+                SFX.lose();
+                quizStreak = 0;
+                fbTitle.textContent = '💥 Busted!';
+                fbTitle.className = 'font-display font-extrabold text-base text-rose-600 mb-1';
+            }
+            document.getElementById('quiz-current-streak').textContent = quizStreak;
+            document.getElementById('quiz-feedback-exp').textContent = item.exp;
+        }
+
+        function nextQuizQuestion() {
+            SFX.click();
+            currentQuizIdx = (currentQuizIdx + 1) % QUIZ_BANK.length;
+            loadQuizQuestion();
+        }
+
+        // ---------------------------------------------------------
+        // 6. GAME 1: GROOVE SNAKE ENGINE
+        // ---------------------------------------------------------
+        const snakeCanvas = document.getElementById('snake-canvas');
+        const snakeCtx = snakeCanvas.getContext('2d');
+        const GRID_SIZE = 20;
+        let snake = [];
+        let food = { x: 10, y: 10 };
+        let snakeDir = { x: 1, y: 0 };
+        let nextSnakeDir = { x: 1, y: 0 };
+        let snakeScore = 0;
+        let snakeLoopId = null;
+        let snakeRunning = false;
+
+        function resizeSnakeCanvas() {
+            const rect = snakeCanvas.parentElement.getBoundingClientRect();
+            if (rect.width > 0) {
+                snakeCanvas.width = rect.width;
+                snakeCanvas.height = rect.width;
+                drawSnake();
+            }
+        }
+
+        function startSnakeGame() {
+            SFX.pop();
+            resizeSnakeCanvas();
+            snake = [
+                { x: 10, y: 10 },
+                { x: 9, y: 10 },
+                { x: 8, y: 10 }
+            ];
+            snakeDir = { x: 1, y: 0 };
+            nextSnakeDir = { x: 1, y: 0 };
+            snakeScore = 0;
+            document.getElementById('snake-score').textContent = '0';
+            document.getElementById('snake-overlay').classList.add('hidden');
+            spawnFood();
+            snakeRunning = true;
+            if (snakeLoopId) clearInterval(snakeLoopId);
+            snakeLoopId = setInterval(updateSnake, 115);
+        }
+
+        function spawnFood() {
+            while (true) {
+                const fx = Math.floor(Math.random() * GRID_SIZE);
+                const fy = Math.floor(Math.random() * GRID_SIZE);
+                if (!snake.some(seg => seg.x === fx && seg.y === fy)) {
+                    food = { x: fx, y: fy };
+                    break;
+                }
+            }
+        }
+
+        function setSnakeDir(dx, dy) {
+            if (!snakeRunning) return;
+            if (snakeDir.x + dx === 0 && snakeDir.y + dy === 0) return;
+            nextSnakeDir = { x: dx, y: dy };
+        }
+
+        function updateSnake() {
+            if (!snakeRunning) return;
+            snakeDir = nextSnakeDir;
+            const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+
+            // Wall or Self Collision
+            if (
+                head.x < 0 || head.x >= GRID_SIZE ||
+                head.y < 0 || head.y >= GRID_SIZE ||
+                snake.some(seg => seg.x === head.x && seg.y === head.y)
+            ) {
+                snakeRunning = false;
+                clearInterval(snakeLoopId);
+                SFX.lose();
+                document.getElementById('snake-status-title').textContent = `Game Over! (${snakeScore} pts)`;
+                document.getElementById('snake-status-sub').textContent = 'Tap below to jump right back in.';
+                document.getElementById('snake-overlay').classList.remove('hidden');
+                return;
+            }
+
+            snake.unshift(head);
+
+            if (head.x === food.x && head.y === food.y) {
+                SFX.score();
+                snakeScore += 10;
+                document.getElementById('snake-score').textContent = snakeScore;
+                if (snakeScore > stats.snake) {
+                    stats.snake = snakeScore;
+                    saveStats();
+                }
+                spawnFood();
+            } else {
+                snake.pop();
+            }
+
+            drawSnake();
+        }
+
+        function drawSnake() {
+            const w = snakeCanvas.width;
+            const cell = w / GRID_SIZE;
+            snakeCtx.fillStyle = '#FDFBF7';
+            snakeCtx.fillRect(0, 0, w, w);
+
+            // Subtle Grid Dots
+            snakeCtx.fillStyle = '#E2DFD7';
+            for (let x = 0; x < GRID_SIZE; x++) {
+                for (let y = 0; y < GRID_SIZE; y++) {
+                    snakeCtx.fillRect(x * cell + cell / 2 - 1, y * cell + cell / 2 - 1, 2, 2);
+                }
+            }
+
+            // Draw Food (Pink Circle with Ink Outline)
+            snakeCtx.fillStyle = '#FF5E8E';
+            snakeCtx.strokeStyle = '#121212';
+            snakeCtx.lineWidth = 2;
+            snakeCtx.beginPath();
+            snakeCtx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.38, 0, Math.PI * 2);
+            snakeCtx.fill();
+            snakeCtx.stroke();
+
+            // Draw Snake Segments
+            snake.forEach((seg, idx) => {
+                snakeCtx.fillStyle = idx === 0 ? '#FFE600' : '#2EE59D';
+                snakeCtx.strokeStyle = '#121212';
+                snakeCtx.lineWidth = 2;
+                const pad = 1.5;
+                snakeCtx.beginPath();
+                snakeCtx.roundRect(seg.x * cell + pad, seg.y * cell + pad, cell - pad * 2, cell - pad * 2, 6);
+                snakeCtx.fill();
+                snakeCtx.stroke();
+            });
+        }
+
+        // Touch Swipe Support for Snake
+        let touchStartX = 0, touchStartY = 0;
+        snakeCanvas.addEventListener('touchstart', e => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        snakeCanvas.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 20) {
+                setSnakeDir(dx > 0 ? 1 : -1, 0);
+            } else if (Math.abs(dy) > 20) {
+                setSnakeDir(0, dy > 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        // ---------------------------------------------------------
+        // 7. GAME 2: FLIP & MATCH MEMORY ENGINE
+        // ---------------------------------------------------------
+        const MEMORY_ICONS = ['🍕', '🎸', '🛸', '🍩', '🦊', '⚡', '🌈', '🕹️'];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let memoryMoves = 0;
+        let memoryLock = false;
+
+        function initMemoryGame() {
+            const totalCards = parseInt(document.getElementById('memory-difficulty').value, 10);
+            const pairCount = totalCards / 2;
+            const deck = [...MEMORY_ICONS.slice(0, pairCount), ...MEMORY_ICONS.slice(0, pairCount)]
+                .sort(() => Math.random() - 0.5);
+
+            flippedCards = [];
+            matchedPairs = 0;
+            memoryMoves = 0;
+            memoryLock = false;
+            document.getElementById('memory-moves').textContent = '0';
+
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+
+            deck.forEach((icon) => {
+                const card = document.createElement('button');
+                card.className = 'perspective-1000 aspect-square w-full focus:outline-none';
+                card.dataset.icon = icon;
+                card.innerHTML = `
+                    <div class="preserve-3d relative w-full h-full">
+                        <div class="backface-hidden absolute inset-0 rounded-2xl bg-funk-yellow border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center font-display font-extrabold text-xl text-funk-ink">
+                            ✦
+                        </div>
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-white border-[2.5px] border-funk-ink shadow-hard-sm flex items-center justify-center text-3xl sm:text-4xl">
+                            ${icon}
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => flipMemoryCard(card, totalCards);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipMemoryCard(card, totalCards) {
+            if (memoryLock || card.classList.contains('matched') || flippedCards.includes(card)) return;
+            SFX.pop();
+            card.firstElementChild.classList.add('rotate-y-180');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                memoryMoves++;
+                document.getElementById('memory-moves').textContent = memoryMoves;
+                memoryLock = true;
+                const [c1, c2] = flippedCards;
+
+                if (c1.dataset.icon === c2.dataset.icon) {
+                    SFX.score();
+                    c1.classList.add('matched');
+                    c2.classList.add('matched');
+                    c1.querySelector('.rotate-y-180').classList.replace('bg-white', 'bg-funk-mint');
+                    c2.querySelector('.rotate-y-180').classList.replace('bg-white', 'bg-funk-mint');
+                    flippedCards = [];
+                    memoryLock = false;
+                    matchedPairs++;
+
+                    if (matchedPairs === totalCards / 2) {
+                        SFX.win();
+                        if (totalCards === 16 && (!stats.memory || memoryMoves < stats.memory)) {
+                            stats.memory = memoryMoves;
+                            saveStats();
+                        }
+                        showToast(`🎉 Cleared in ${memoryMoves} moves!`, 'bg-funk-mint');
+                    }
+                } else {
+                    setTimeout(() => {
+                        c1.firstElementChild.classList.remove('rotate-y-180');
+                        c2.firstElementChild.classList.remove('rotate-y-180');
+                        flippedCards = [];
+                        memoryLock = false;
+                    }, 650);
+                }
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 8. GAME 3: REFLEX TARGET POP ENGINE
+        // ---------------------------------------------------------
+        let aimTimerId = null;
+        let aimTimeLeft = 30;
+        let aimScore = 0;
+        let targetSpawnTime = 0;
+        let reactionTimes = [];
+
+        function startAimGame() {
+            SFX.pop();
+            aimTimeLeft = 30;
+            aimScore = 0;
+            reactionTimes = [];
+            document.getElementById('aim-time').textContent = '30s';
+            document.getElementById('aim-score').textContent = '0';
+            document.getElementById('aim-avg').textContent = '-- ms';
+            document.getElementById('aim-overlay').classList.add('hidden');
+
+            spawnAimTarget();
+            if (aimTimerId) clearInterval(aimTimerId);
+            aimTimerId = setInterval(() => {
+                aimTimeLeft--;
+                document.getElementById('aim-time').textContent = `${aimTimeLeft}s`;
+                if (aimTimeLeft <= 0) {
+                    endAimGame();
+                }
+            }, 1000);
+        }
+
+        function spawnAimTarget() {
+            const arena = document.getElementById('aim-arena');
+            const old = arena.querySelector('.aim-target');
+            if (old) old.remove();
+
+            const colors = ['bg-funk-pink', 'bg-funk-yellow', 'bg-funk-mint', 'bg-funk-purple'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const size = 54;
+            const maxX = Math.max(10, arena.clientWidth - size - 16);
+            const maxY = Math.max(10, arena.clientHeight - size - 16);
+
+            const target = document.createElement('button');
+            target.className = `aim-target absolute w-[54px] h-[54px] rounded-full ${color} border-[3px] border-funk-ink shadow-hard flex items-center justify-center font-display font-extrabold text-lg text-funk-ink animate-pop focus:outline-none`;
+            target.style.left = `${Math.floor(Math.random() * maxX) + 8}px`;
+            target.style.top = `${Math.floor(Math.random() * maxY) + 8}px`;
+            target.textContent = '✦';
+
+            targetSpawnTime = performance.now();
+            target.onmousedown = target.ontouchstart = (e) => {
+                e.preventDefault();
+                if (aimTimeLeft <= 0) return;
+                const rt = Math.round(performance.now() - targetSpawnTime);
+                reactionTimes.push(rt);
+                const avg = Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length);
+                document.getElementById('aim-avg').textContent = `${avg} ms`;
+
+                SFX.score();
+                aimScore += Math.max(10, Math.round(1000 / Math.max(150, rt) * 15));
+                document.getElementById('aim-score').textContent = aimScore;
+                if (aimScore > stats.aim) {
+                    stats.aim = aimScore;
+                    saveStats();
+                }
+                spawnAimTarget();
+            };
+
+            arena.appendChild(target);
+        }
+
+        function endAimGame() {
+            clearInterval(aimTimerId);
+            const arena = document.getElementById('aim-arena');
+            const old = arena.querySelector('.aim-target');
+            if (old) old.remove();
+            SFX.win();
+
+            const avg = reactionTimes.length
+                ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length)
+                : 0;
+
+            document.getElementById('aim-status-title').textContent = `Time's Up! ${aimScore} Points`;
+            document.getElementById('aim-status-sub').textContent = avg ? `Average reaction speed: ${avg} ms` : 'Tap targets faster next round!';
+            document.getElementById('aim-overlay').classList.remove('hidden');
+        }
+
+        // ---------------------------------------------------------
+        // 9. GAME 4: POP 2048 ENGINE
+        // ---------------------------------------------------------
+        let grid2048 = [];
+        let prevGrid2048 = null;
+        let score2048 = 0;
+        let prevScore2048 = 0;
+
+        const TILE_STYLES = {
+            0: 'bg-neutral-800 text-transparent',
+            2: 'bg-white text-funk-ink',
+            4: 'bg-funk-cream text-funk-ink',
+            8: 'bg-funk-yellow text-funk-ink',
+            16: 'bg-funk-mint text-funk-ink',
+            32: 'bg-funk-blue text-funk-ink',
+            64: 'bg-funk-pink text-white',
+            128: 'bg-funk-purple text-white',
+            256: 'bg-funk-orange text-funk-ink',
+            512: 'bg-emerald-400 text-funk-ink',
+            1024: 'bg-rose-500 text-white',
+            2048: 'bg-amber-300 text-funk-ink'
+        };
+
+        function init2048() {
+            grid2048 = Array(16).fill(0);
+            prevGrid2048 = null;
+            score2048 = 0;
+            addRandomTile2048();
+            addRandomTile2048();
+            render2048();
+        }
+
+        function addRandomTile2048() {
+            const empty = grid2048.map((v, i) => v === 0 ? i : -1).filter(i => i !== -1);
+            if (empty.length === 0) return;
+            const idx = empty[Math.floor(Math.random() * empty.length)];
+            grid2048[idx] = Math.random() < 0.9 ? 2 : 4;
+        }
+
+        function render2048() {
+            document.getElementById('score-2048').textContent = score2048;
+            if (score2048 > stats.game2048) {
+                stats.game2048 = score2048;
+                saveStats();
+            }
+            const container = document.getElementById('grid-2048');
+            container.innerHTML = '';
+            grid2048.forEach(val => {
+                const tile = document.createElement('div');
+                const style = TILE_STYLES[val] || 'bg-funk-yellow text-funk-ink';
+                tile.className = `rounded-xl flex items-center justify-center font-display font-extrabold text-xl sm:text-2xl border-[2px] border-funk-ink transition-all ${style} ${val > 0 ? 'animate-pop' : ''}`;
+                tile.textContent = val > 0 ? val : '';
+                container.appendChild(tile);
+            });
+        }
+
+        function slideRow(row) {
+            let arr = row.filter(v => v !== 0);
+            for (let i = 0; i < arr.length - 1; i++) {
+                if (arr[i] === arr[i + 1]) {
+                    arr[i] *= 2;
+                    score2048 += arr[i];
+                    arr.splice(i + 1, 1);
+                }
+            }
+            while (arr.length < 4) arr.push(0);
+            return arr;
+        }
+
+        function move2048(dir) {
+            const snapshot = [...grid2048];
+            const scoreSnap = score2048;
+
+            for (let i = 0; i < 4; i++) {
+                let line = [];
+                for (let j = 0; j < 4; j++) {
+                    const idx = (dir === 'left' || dir === 'right') ? i * 4 + j : j * 4 + i;
+                    line.push(grid2048[idx]);
+                }
+                if (dir === 'right' || dir === 'down') line.reverse();
+                line = slideRow(line);
+                if (dir === 'right' || dir === 'down') line.reverse();
+
+                for (let j = 0; j < 4; j++) {
+                    const idx = (dir === 'left' || dir === 'right') ? i * 4 + j : j * 4 + i;
+                    grid2048[idx] = line[j];
+                }
+            }
+
+            if (JSON.stringify(snapshot) !== JSON.stringify(grid2048)) {
+                prevGrid2048 = snapshot;
+                prevScore2048 = scoreSnap;
+                SFX.pop();
+                addRandomTile2048();
+                render2048();
+            }
+        }
+
+        function undo2048() {
+            if (!prevGrid2048) return;
+            SFX.click();
+            grid2048 = [...prevGrid2048];
+            score2048 = prevScore2048;
+            prevGrid2048 = null;
+            render2048();
+        }
+
+        // Swipe controls for 2048
+        const el2048 = document.getElementById('grid-2048');
+        let s2048X = 0, s2048Y = 0;
+        el2048.addEventListener('touchstart', e => {
+            s2048X = e.touches[0].clientX;
+            s2048Y = e.touches[0].clientY;
+        }, { passive: true });
+        el2048.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - s2048X;
+            const dy = e.changedTouches[0].clientY - s2048Y;
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 24) {
+                move2048(dx > 0 ? 'right' : 'left');
+            } else if (Math.abs(dy) > 24) {
+                move2048(dy > 0 ? 'down' : 'up');
+            }
+        }, { passive: true });
+
+        // ---------------------------------------------------------
+        // 10. GAME 5: BOT DUEL ARENA (TIC-TAC-TOE & RPS)
+        // ---------------------------------------------------------
+        let tttState = Array(9).fill('');
+        let tttActive = true;
+        const WIN_LINES = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        function resetTTT() {
+            tttState = Array(9).fill('');
+            tttActive = true;
+            document.getElementById('ttt-status').textContent = 'Your Turn (X)';
+            renderTTT();
+        }
+
+        function renderTTT() {
+            const board = document.getElementById('ttt-board');
+            board.innerHTML = '';
+            tttState.forEach((cell, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `rounded-2xl bg-white border-[2.5px] border-funk-ink shadow-hard-sm font-display font-extrabold text-3xl flex items-center justify-center transition-transform active:scale-95 ${cell === 'X' ? 'text-funk-pink' : 'text-funk-blue'}`;
+                btn.textContent = cell;
+                btn.onclick = () => handleTTTMove(idx);
+                board.appendChild(btn);
+            });
+        }
+
+        function checkTTTWinner(board) {
+            for (const [a, b, c] of WIN_LINES) {
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
+            }
+            return board.includes('') ? null : 'draw';
+        }
+
+        function handleTTTMove(idx) {
+            if (!tttActive || tttState[idx] !== '') return;
+            SFX.pop();
+            tttState[idx] = 'X';
+            renderTTT();
+
+            const res = checkTTTWinner(tttState);
+            if (res) return concludeTTT(res);
+
+            tttActive = false;
+            document.getElementById('ttt-status').textContent = 'GroovyBot thinking...';
+            setTimeout(() => {
+                const mode = document.getElementById('ttt-mode').value;
+                const move = mode === 'pro' ? bestTTTMove() : randomTTTMove();
+                if (move !== -1) tttState[move] = 'O';
+                renderTTT();
+                const botRes = checkTTTWinner(tttState);
+                if (botRes) return concludeTTT(botRes);
+                tttActive = true;
+                document.getElementById('ttt-status').textContent = 'Your Turn (X)';
+            }, 300);
+        }
+
+        function randomTTTMove() {
+            const empty = tttState.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+            return empty.length ? empty[Math.floor(Math.random() * empty.length)] : -1;
+        }
+
+        function bestTTTMove() {
+            let bestScore = -Infinity, move = -1;
+            for (let i = 0; i < 9; i++) {
+                if (tttState[i] === '') {
+                    tttState[i] = 'O';
+                    const score = minimax(tttState, 0, false);
+                    tttState[i] = '';
+                    if (score > bestScore) { bestScore = score; move = i; }
+                }
+            }
+            return move;
+        }
+
+        function minimax(board, depth, isMax) {
+            const winner = checkTTTWinner(board);
+            if (winner === 'O') return 10 - depth;
+            if (winner === 'X') return depth - 10;
+            if (winner === 'draw') return 0;
+
+            if (isMax) {
+                let best = -Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = 'O';
+                        best = Math.max(best, minimax(board, depth + 1, false));
+                        board[i] = '';
+                    }
+                }
+                return best;
+            } else {
+                let best = Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (board[i] === '') {
+                        board[i] = 'X';
+                        best = Math.min(best, minimax(board, depth + 1, true));
+                        board[i] = '';
+                    }
+                }
+                return best;
+            }
+        }
+
+        function concludeTTT(result) {
+            tttActive = false;
+            const status = document.getElementById('ttt-status');
+            if (result === 'X') {
+                SFX.win();
+                stats.duelWins++;
+                saveStats();
+                status.textContent = '🎉 You Beat GroovyBot!';
+            } else if (result === 'O') {
+                SFX.lose();
+                status.textContent = '🤖 GroovyBot Wins!';
+            } else {
+                SFX.click();
+                status.textContent = '🤝 Draw Match!';
+            }
+        }
+
+        // Rock Paper Scissors
+        let rpsStreak = 0;
+        const RPS_EMOJI = { rock: '🪨', paper: '📄', scissors: '✂️' };
+
+        function playRPS(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const botChoice = choices[Math.floor(Math.random() * 3)];
+
+            document.getElementById('rps-player-hand').textContent = RPS_EMOJI[playerChoice];
+            document.getElementById('rps-bot-hand').textContent = RPS_EMOJI[botChoice];
+
+            const resultEl = document.getElementById('rps-result');
+            if (playerChoice === botChoice) {
+                SFX.click();
+                resultEl.textContent = "🤝 Tie Game! Go again.";
+            } else if (
+                (playerChoice === 'rock' && botChoice === 'scissors') ||
+                (playerChoice === 'paper' && botChoice === 'rock') ||
+                (playerChoice === 'scissors' && botChoice === 'paper')
+            ) {
+                SFX.score();
+                rpsStreak++;
+                stats.duelWins++;
+                saveStats();
+                resultEl.textContent = "🎉 You Win This Round!";
+            } else {
+                SFX.lose();
+                rpsStreak = 0;
+                resultEl.textContent = "🤖 GroovyBot Takes It!";
+            }
+            document.getElementById('rps-streak').textContent = `Streak: ${rpsStreak}`;
+        }
+
+        // ---------------------------------------------------------
+        // 11. GLOBAL KEYBOARD LISTENER (SNAKE + 2048)
+        // ---------------------------------------------------------
+        window.addEventListener('keydown', (e) => {
+            const gamesVisible = !document.getElementById('view-games').classList.contains('hidden');
+            if (!gamesVisible) return;
+
+            const snakeVisible = !document.getElementById('game-panel-snake').classList.contains('hidden');
+            const g2048Visible = !document.getElementById('game-panel-2048').classList.contains('hidden');
+
+            if (snakeVisible && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'].includes(e.key)) {
+                e.preventDefault();
+                if (e.key === 'ArrowUp' || e.key === 'w') setSnakeDir(0, -1);
+                if (e.key === 'ArrowDown' || e.key === 's') setSnakeDir(0, 1);
+                if (e.key === 'ArrowLeft' || e.key === 'a') setSnakeDir(-1, 0);
+                if (e.key === 'ArrowRight' || e.key === 'd') setSnakeDir(1, 0);
+            }
+
+            if (g2048Visible && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+                e.preventDefault();
+                if (e.key === 'ArrowUp') move2048('up');
+                if (e.key === 'ArrowDown') move2048('down');
+                if (e.key === 'ArrowLeft') move2048('left');
+                if (e.key === 'ArrowRight') move2048('right');
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('game-panel-snake').classList.contains('hidden')) {
+                resizeSnakeCanvas();
+            }
+        });
+
+        // ---------------------------------------------------------
+        // 12. INITIALIZE ON LOAD
+        // ---------------------------------------------------------
+        window.onload = function () {
+            loadStats();
+            renderHubFact();
+            filterFacts('All');
+            loadQuizQuestion();
+            resetTTT();
+            init2048();
+            resizeSnakeCanvas();
+        };
+    </script>
+</body>
+</html>
